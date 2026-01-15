@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 
 import 'package:quotevault/core/models/quote.dart';
 import 'package:quotevault/core/services/quote_service.dart';
 import 'package:quotevault/core/services/favorites_collections_service.dart';
 import 'package:quotevault/features/auth/application/auth_providers.dart';
+import 'package:quotevault/features/quotes/presentation/quote_card_share_page.dart';
 
 final quoteFeedControllerProvider =
     StateNotifierProvider<QuoteFeedController, QuoteFeedState>((ref) {
@@ -320,6 +322,17 @@ class _QuotesPageState extends ConsumerState<QuotesPage> {
                     quote: quote,
                     onAddToFavorites: () => controller.toggleFavorite(quote),
                     onAddToCollection: () => _showAddToCollectionDialog(quote),
+                    onShareAsText: () {
+                      final text = '"${quote.text}"\n— ${quote.author}';
+                      Share.share(text);
+                    },
+                    onShareAsCard: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => QuoteCardSharePage(quote: quote),
+                        ),
+                      );
+                    },
                   );
                 },
                 childCount: state.quotes.length + 1,
@@ -446,6 +459,8 @@ class QuoteListItem extends StatelessWidget {
     this.onAddToFavorites,
     this.onRemoveFromFavorites,
     this.onAddToCollection,
+    this.onShareAsText,
+    this.onShareAsCard,
   });
 
   final Quote quote;
@@ -455,6 +470,10 @@ class QuoteListItem extends StatelessWidget {
   final VoidCallback? onRemoveFromFavorites;
   /// Called when the user chooses "Add to collection".
   final VoidCallback? onAddToCollection;
+  /// Called when the user chooses "Share as text".
+  final VoidCallback? onShareAsText;
+  /// Called when the user chooses "Share as a quote card".
+  final VoidCallback? onShareAsCard;
 
   @override
   Widget build(BuildContext context) {
@@ -495,7 +514,9 @@ class QuoteListItem extends StatelessWidget {
                 ),
                 if (onAddToFavorites != null ||
                     onRemoveFromFavorites != null ||
-                    onAddToCollection != null)
+                    onAddToCollection != null ||
+                    onShareAsText != null ||
+                    onShareAsCard != null)
                   PopupMenuButton<String>(
                     onSelected: (value) {
                       if (value == 'add_favorite' && !quote.isFavorite) {
@@ -504,6 +525,10 @@ class QuoteListItem extends StatelessWidget {
                         onRemoveFromFavorites?.call();
                       } else if (value == 'add_collection') {
                         onAddToCollection?.call();
+                      } else if (value == 'share_text') {
+                        onShareAsText?.call();
+                      } else if (value == 'share_card') {
+                        onShareAsCard?.call();
                       }
                     },
                     itemBuilder: (context) {
@@ -527,6 +552,20 @@ class QuoteListItem extends StatelessWidget {
                         items.add(const PopupMenuItem<String>(
                           value: 'add_collection',
                           child: Text('Add to collection'),
+                        ));
+                      }
+
+                      if (onShareAsText != null) {
+                        items.add(const PopupMenuItem<String>(
+                          value: 'share_text',
+                          child: Text('Share as text'),
+                        ));
+                      }
+
+                      if (onShareAsCard != null) {
+                        items.add(const PopupMenuItem<String>(
+                          value: 'share_card',
+                          child: Text('Share as card'),
                         ));
                       }
 
