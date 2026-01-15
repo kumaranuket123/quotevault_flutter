@@ -1,4 +1,4 @@
-# QuoteVault
+# QuoteVault apk - https://drive.google.com/file/d/1Fu1phUQpzyzcjF-PhYS7RnNC8X_iMVa6/view?usp=drivesdk
 
 QuoteVault is a Flutter app for discovering, collecting, and personalizing quotes with user accounts, cloud sync, and daily inspiration.
 
@@ -22,7 +22,7 @@ QuoteVault is a Flutter app for discovering, collecting, and personalizing quote
   - Add/remove quotes from collections
   - Cloud-synced favorites across devices
 
-- **Daily Quote & Notifications**
+- **Daily Quote & Notifications** coming soon
   - Quote of the Day on the home screen
   - Daily rotation logic
   - Local push notification with configurable time per user
@@ -52,7 +52,7 @@ QuoteVault is a Flutter app for discovering, collecting, and personalizing quote
 
 ### Setup
 
-1. Clone this repository.
+1. Clone this repository. add .env https://drive.google.com/file/d/1oX-CFfmFIHcN5l6IGyeZYkjTOrCro6AU/view?usp=drivesdk
 2. Run `flutter pub get`.
 3. Configure Supabase environment variables / config in the app (to be added in subsequent steps).
 4. Run the app:
